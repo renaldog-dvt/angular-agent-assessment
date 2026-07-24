@@ -1,0 +1,33 @@
+.products-page {
+  display: grid;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  color: #f8fafc;
+}
+
+header p {
+  margin: 0.45rem 0 0;
+  color: #94a3b8;
+}
+
+.status {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.status.error {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.product-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+}

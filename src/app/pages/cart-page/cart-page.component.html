@@ -1,0 +1,38 @@
+<section class="cart-page">
+  <header>
+    <h1>Your Cart</h1>
+    <p>{{ cartService.totalItems() }} item(s) selected</p>
+  </header>
+
+  @if (cartService.items().length === 0) {
+    <p class="empty-state">
+      Your cart is empty.
+      <a routerLink="/products">Continue shopping</a>
+    </p>
+  } @else {
+    <section class="cart-list" aria-label="Cart items">
+      @for (item of cartService.items(); track item.product.id) {
+        <article class="cart-row">
+          <img [src]="item.product.image" [alt]="item.product.title" />
+          <div>
+            <h2>{{ item.product.title }}</h2>
+            <p class="category">{{ item.product.category }}</p>
+            <p>{{ item.product.price | currency:'USD':'symbol':'1.2-2' }} each</p>
+          </div>
+          <div class="controls" aria-label="Cart item controls">
+            <button type="button" (click)="decrease(item.product.id)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="increase(item.product.id)">+</button>
+          </div>
+          <p class="row-total">{{ item.product.price * item.quantity | currency:'USD':'symbol':'1.2-2' }}</p>
+          <button class="remove" type="button" (click)="remove(item.product.id)">Remove</button>
+        </article>
+      }
+    </section>
+    <footer class="cart-footer">
+      <p>Subtotal</p>
+      <p>{{ cartService.subtotal() | currency:'USD':'symbol':'1.2-2' }}</p>
+      <button type="button" (click)="cartService.clear()">Clear cart</button>
+    </footer>
+  }
+</section>
